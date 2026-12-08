@@ -69,5 +69,26 @@ return {
       },
     }
     vim.o.autoread = true -- reload buffers opencode edits
+
+    -- opencode.nvim hard-codes a side-by-side diff (`vert diffpatch`). Move the proposed
+    -- version (`<file>.new`) below the original to match claudecode's horizontal layout.
+    -- diffpatch names the buffer after creating it, so hook the rename rather than BufWinEnter.
+    vim.api.nvim_create_autocmd("BufFilePost", {
+      group = vim.api.nvim_create_augroup("opencode_horizontal_diff", { clear = true }),
+      pattern = "*.new",
+      callback = function()
+        local win = vim.api.nvim_get_current_win()
+        vim.schedule(function()
+          local in_diff_pair = vim.api.nvim_win_is_valid(win)
+            and vim.wo[win].diff
+            and #vim.api.nvim_tabpage_list_wins(vim.api.nvim_win_get_tabpage(win)) == 2
+          if in_diff_pair then
+            vim.api.nvim_win_call(win, function()
+              vim.cmd("wincmd J")
+            end)
+          end
+        end)
+      end,
+    })
   end,
 }
