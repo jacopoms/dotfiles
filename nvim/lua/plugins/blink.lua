@@ -3,7 +3,6 @@ return {
     "saghen/blink.cmp",
     dependencies = {
       "mikavilpas/blink-ripgrep.nvim",
-      "drsh4dow/blink-ai.nvim",
     },
     lazy = false,
     version = "*",
@@ -36,9 +35,6 @@ return {
             module = "blink-ripgrep",
             name = "Ripgrep",
             enabled = true,
-            opts = {
-              debug = true,
-            },
           },
         },
       },
