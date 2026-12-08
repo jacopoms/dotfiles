@@ -8,11 +8,11 @@ command_exists() {
 # Function to install packages
 install_packages() {
   if command_exists brew; then
-    brew install git fzf bat eza zoxide fd rg tmux bash neovim asdf starship wezterm ghostty atuin git-delta oh-my-posh ollama opencode
+    brew install git fzf bat eza zoxide fd rg tmux bash neovim asdf starship wezterm ghostty atuin git-delta oh-my-posh ollama opencode stylua
     # Maccy provides system clipboard history (menu bar app, no CLI/tmux-fzf integration)
     brew install --cask maccy
   elif command_exists port; then
-    sudo port install git fzf bat eza zoxide fd rg tmux bash neovim asdf starship ghostty atuin git-delta oh-my-posh ollama opencode
+    sudo port install git fzf bat eza zoxide fd rg tmux bash neovim asdf starship ghostty atuin git-delta oh-my-posh ollama opencode stylua
   else
     echo "Neither brew nor macports is installed. Please install one of them first."
     exit 1
