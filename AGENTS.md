@@ -130,6 +130,15 @@ LazyVim-based, Lua, managed by lazy.nvim:
 - `nvim/lazyvim.json` — the enabled LazyVim **extras** (languages, editor features). This is the fastest way to see what languages/tooling are active before adding a plugin.
 - `nvim/lua/plugins/disabled.lua` — plugins explicitly turned off
 
+### AI CLI integration (per machine)
+
+The repo is shared between machines with different AI CLIs, so the integration is chosen at startup by `nvim/lua/config/ai_cli.lua`: `$NVIM_AI_CLI` (`claude`/`opencode`) if set, else `claude` if on `PATH`, else `opencode`. Each plugin spec gates on it with `cond`:
+
+- `plugins/claudecode.lua` — claudecode.nvim (also enabled as the `ai.claudecode` extra in `lazyvim.json`, whose keymaps it inherits).
+- `plugins/opencode.lua` — opencode.nvim in a snacks terminal, mirroring the claudecode `<leader>a*` keymaps; edits are reviewed in a diff tab with `da`/`dr`.
+
+Keep the `<leader>a*` keymaps aligned between the two files when changing either.
+
 ### Lua Coding Conventions
 
 **Naming:**
