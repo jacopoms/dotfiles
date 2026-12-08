@@ -134,10 +134,10 @@ LazyVim-based, Lua, managed by lazy.nvim:
 
 The repo is shared between machines with different AI CLIs, so the integration is chosen at startup by `nvim/lua/config/ai_cli.lua`: `$NVIM_AI_CLI` (`claude`/`opencode`) if set, else `claude` if on `PATH`, else `opencode`. Each plugin spec gates on it with `cond`:
 
-- `plugins/claudecode.lua` — claudecode.nvim (also enabled as the `ai.claudecode` extra in `lazyvim.json`, whose keymaps it inherits).
-- `plugins/opencode.lua` — opencode.nvim in a snacks terminal, mirroring the claudecode `<leader>a*` keymaps; edits are reviewed in a diff tab with `da`/`dr`.
+- `plugins/claudecode.lua` — claudecode.nvim (also enabled as the `ai.claudecode` extra in `lazyvim.json`, whose keymaps it inherits). Diffs use `diff_opts.layout = "horizontal"` (original above proposed).
+- `plugins/opencode.lua` — opencode.nvim in a snacks terminal, mirroring the claudecode `<leader>a*` keymaps; edits are reviewed in a diff tab with `da`/`dr`. opencode.nvim hard-codes a side-by-side `vert diffpatch`, so a `BufFilePost *.new` autocmd moves the proposed window below the original to match claudecode.
 
-Keep the `<leader>a*` keymaps aligned between the two files when changing either.
+Keep the `<leader>a*` keymaps and the horizontal diff layout aligned between the two files when changing either.
 
 ### Lua Coding Conventions
 
