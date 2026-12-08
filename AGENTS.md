@@ -20,20 +20,23 @@ This file defines multiple specialized agents for managing this dotfiles reposit
 
 ### Repository Structure
 
-- Shell configurations: `bashrc`, `zshrc`, `bash_aliases`
-- Git settings: `gitconfig`, `gitignore_global`
+- Shell configurations: `bashrc`, `zshrc`, `bash_aliases`, `zsh_plugins.txt` (antidote plugin list)
+- Prompt: `myjan.omp.json` (Oh My Posh, the active prompt) and `starship.toml` (alternate). The oh-my-posh theme detects language versions from `.tool-versions`/`.ruby-version`/etc.
+- Git settings: `gitconfig` (editor = nvim, pager = delta), `gitignore_global`
 - Terminal configs: `ghostty/`, `wezterm/`
+- Multiplexer: `tmux.conf` (uses TPM, installed to `~/.tmux/plugins/tpm`)
 - Editor: `nvim/`
-- Tool configs: `tmux.conf`, `starship.toml`, `bat/`
+- AI CLI: `opencode/` (opencode config)
+- Tool configs: `bat/`
 - Installation: `install.sh`
-- Version management: `tool-versions`
+- Version management: `tool-versions` (asdf/mise runtime versions, symlinked as `~/.tool-versions`)
 
 ### Installation Model (understand before editing)
 
 There is no build or test suite — "running" a change means sourcing/reloading the relevant program's config. Files live in the repo and are **symlinked** into `$HOME` and `$HOME/.config` by `install.sh`, which is the source of truth for how files map to their live locations:
 
 - Home dotfiles are symlinked as `~/.<name>` — e.g. `zshrc` → `~/.zshrc`, `gitconfig` → `~/.gitconfig`, `myjan.omp.json` → `~/.myjan.omp.json`. Note the repo files have **no leading dot**; the dot is added at the symlink.
-- `.config` directories (`nvim`, `wezterm`, `bat`, `ghostty`) are symlinked as `~/.config/<name>`.
+- `.config` directories (`nvim`, `wezterm`, `bat`, `ghostty`, `opencode`) are symlinked as `~/.config/<name>`.
 - `starship.toml` → `~/.config/starship.toml`.
 
 Because everything is symlinked, editing a file in this repo immediately affects the live environment. To apply changes: `source ~/.zshrc` (shell), reload tmux with `<prefix> r` / `tmux source ~/.tmux.conf`, or restart the terminal emulator. Neovim picks up Lua changes on restart.
