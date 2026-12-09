@@ -8,11 +8,11 @@ set -euo pipefail
 
 mode="${1:-auto}"
 case "$mode" in
-  light | dark | auto) ;;
-  *)
-    echo "Usage: theme-apply-terminals.sh light|dark|auto" >&2
-    exit 1
-    ;;
+light | dark | auto) ;;
+*)
+  echo "Usage: theme-apply-terminals.sh light|dark|auto" >&2
+  exit 1
+  ;;
 esac
 
 state_dir="$HOME/.local/state/theme"
@@ -26,9 +26,9 @@ write_state() {
 
 # ghostty file first, mode last: wezterm's watcher fires on `mode`.
 case "$mode" in
-  light) write_state ghostty $'theme = Catppuccin Latte\n' ;;
-  dark) write_state ghostty $'theme = Catppuccin Mocha\n' ;;
-  auto) write_state ghostty '' ;;
+light) write_state ghostty $'theme = Catppuccin Latte\n' ;;
+dark) write_state ghostty $'theme = Dracula\n' ;;
+auto) write_state ghostty '' ;;
 esac
 write_state mode "$mode"$'\n'
 

@@ -229,7 +229,7 @@ _fzf_comprun() {
 }
 
 # ----------------------------------------------------------------------------
-# Theme (Catppuccin Mocha dark / Latte light, follows macOS appearance)
+# Theme (Dracula dark / Catppuccin Latte light, follows macOS appearance)
 # ----------------------------------------------------------------------------
 source ~/dotfiles/theme.zsh
 

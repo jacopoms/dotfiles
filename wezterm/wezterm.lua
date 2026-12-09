@@ -15,7 +15,7 @@ local function scheme_for_appearance(appear)
 	if appear:find("Light") then
 		return "Catppuccin Latte"
 	end
-	return "Catppuccin Mocha"
+	return "Dracula"
 end
 
 -- Configuration options
@@ -40,7 +40,7 @@ local function pick_scheme()
 	if mode == "light" then
 		return "Catppuccin Latte"
 	elseif mode == "dark" then
-		return "Catppuccin Mocha"
+		return "Dracula"
 	elseif mode == "auto" then
 		-- Explicit auto: ignore any stale WEZTERM_COLOR_SCHEME inherited at launch.
 		return scheme_for_appearance(appearance)
@@ -180,7 +180,7 @@ local tabline = wezterm.plugin.require("https://github.com/michaelbrusegard/tabl
 tabline.setup({
 	options = {
 		-- Optional: Customize the tabline appearance
-		theme = "Catppuccin Mocha",
+		theme = "Dracula",
 	},
 	-- tabline_bg_color = scheme_def.background,
 	-- tabline_fg_color = scheme_def.foreground,

@@ -1,5 +1,5 @@
 # ----------------------------------------------------------------------------
-# Theme switching: Catppuccin Mocha (dark) / Latte (light)
+# Theme switching: Dracula (dark) / Catppuccin Latte (light)
 #
 # Contract: $THEME = "light" | "dark" | unset/"auto" (follows macOS appearance).
 # `bin/theme-mode` is the single source of truth for resolving that into
@@ -11,7 +11,7 @@ export THEME_MODE="$("$HOME/bin/theme-mode" 2>/dev/null || echo dark)"
 if [[ "$THEME_MODE" == "light" ]]; then
   export BAT_THEME="Catppuccin Latte"
 else
-  export BAT_THEME="Catppuccin Mocha"
+  export BAT_THEME="Dracula"
 fi
 
 # Only force wezterm's scheme when the user explicitly overrode $THEME;
@@ -19,7 +19,7 @@ fi
 if [[ "$THEME" == "light" ]]; then
   export WEZTERM_COLOR_SCHEME="Catppuccin Latte"
 elif [[ "$THEME" == "dark" ]]; then
-  export WEZTERM_COLOR_SCHEME="Catppuccin Mocha"
+  export WEZTERM_COLOR_SCHEME="Dracula"
 else
   unset WEZTERM_COLOR_SCHEME
 fi
@@ -61,7 +61,7 @@ theme() {
   if [[ "$THEME_MODE" == "light" ]]; then
     export BAT_THEME="Catppuccin Latte"
   else
-    export BAT_THEME="Catppuccin Mocha"
+    export BAT_THEME="Dracula"
   fi
 
   [[ -n "$TMUX" ]] && "$HOME/bin/theme-apply-tmux.sh"

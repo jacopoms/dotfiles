@@ -15,5 +15,5 @@ cp -n "$HOME/dotfiles/k9s/skins/"*.yaml "$HOME/.k9s/skins/" 2>/dev/null
 if [ "$mode" = "light" ]; then
   yq e -i '.k9s.ui.skin = "catppuccin-latte"' "$config"
 else
-  yq e -i '.k9s.ui.skin = "catppuccin-mocha"' "$config"
+  yq e -i '.k9s.ui.skin = "dracula"' "$config"
 fi

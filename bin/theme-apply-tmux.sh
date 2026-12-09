@@ -6,8 +6,8 @@ if [ "$mode" = "light" ]; then
   tmux set -g @powerkit_theme 'catppuccin'
   tmux set -g @powerkit_theme_variant 'latte'
 else
-  tmux set -g @powerkit_theme 'catppuccin'
-  tmux set -g @powerkit_theme_variant 'mocha'
+  tmux set -g @powerkit_theme 'dracula'
+  tmux set -g @powerkit_theme_variant 'dark'
 fi
 
 # If a session is already running, force powerkit to reload live instead of

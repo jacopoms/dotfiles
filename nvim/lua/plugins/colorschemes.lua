@@ -133,11 +133,11 @@ return {
     },
   },
   -- Configure LazyVim to load  colorscheme
-  -- Follows $THEME_MODE (exported by theme.zsh: Dracula dark / onedarkpro "onelight" light)
+  -- Follows $THEME_MODE (exported by theme.zsh: Dracula dark / Catppuccin Latte light)
   {
     "LazyVim/LazyVim",
     opts = {
-      colorscheme = (vim.env.THEME_MODE == "light") and "catppuccin-latte" or "catppuccin-mocha",
+      colorscheme = (vim.env.THEME_MODE == "light") and "catppuccin-latte" or "dracula",
     },
   },
 }
