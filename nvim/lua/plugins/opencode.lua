@@ -9,7 +9,7 @@ end
 
 return {
   "nickjvandyke/opencode.nvim",
-  version = "*",
+  -- Track main for OpenCode v2 support; stable releases (1.0.x) only support v1.
   cond = require("config.ai_cli") == "opencode",
   keys = {
     { "<leader>a", "", desc = "+ai", mode = { "n", "v" } },
