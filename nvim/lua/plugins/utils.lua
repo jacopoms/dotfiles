@@ -42,6 +42,9 @@ return {
     lazy = false,
     dependencies = { "MunifTanjim/nui.nvim" },
     opts = {
+      -- Keep the mouse on everywhere (default true turns it off in normal buffers,
+      -- which blocks dragging split separators such as the Claude pane's).
+      disable_mouse = false,
       restricted_keys = {
         ["h"] = { "x" },
         ["j"] = { "x" },
