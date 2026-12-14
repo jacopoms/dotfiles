@@ -95,16 +95,9 @@ config = {
 	bold_brightens_ansi_colors = "BrightAndBold",
 	automatically_reload_config = true,
 
-	-- Window configuration
+	-- Window configuration (tab bar styling lives in powerkit.lua)
 	enable_tab_bar = true,
-	use_fancy_tab_bar = true,
 	hide_tab_bar_if_only_one_tab = true,
-	window_frame = {
-		font = wezterm.font({ family = "Roboto", weight = "Bold" }),
-		font_size = 13.0,
-		active_titlebar_bg = scheme_def.background,
-		inactive_titlebar_bg = scheme_def.background,
-	},
 
 	window_decorations = "RESIZE",
 	window_background_opacity = 0.9,
@@ -125,32 +118,6 @@ config = {
 		-- Alucard keeps the Ghostty selection colors; other schemes stay gold.
 		selection_fg = (scheme == "Catppuccin Latte" and scheme_def and scheme_def.selection_fg) or "#000000",
 		selection_bg = (scheme == "Catppuccin Latte" and scheme_def and scheme_def.selection_bg) or "#FFD700",
-		tab_bar = {
-			background = scheme_def.background,
-			inactive_tab_edge = scheme_def.ansi and scheme_def.ansi[1] or "#333333",
-			active_tab = {
-				bg_color = scheme_def.background,
-				fg_color = scheme_def.foreground,
-			},
-			inactive_tab = {
-				bg_color = wezterm.color.parse(scheme_def.background):darken(0.5),
-				fg_color = scheme_def.ansi and scheme_def.ansi[8] or "#808080",
-			},
-			inactive_tab_hover = {
-				bg_color = wezterm.color.parse(scheme_def.background):lighten(0.05),
-				fg_color = scheme_def.foreground,
-				italic = true,
-			},
-			new_tab = {
-				bg_color = scheme_def.background,
-				fg_color = scheme_def.foreground,
-			},
-			new_tab_hover = {
-				bg_color = wezterm.color.parse(scheme_def.background):lighten(0.05),
-				fg_color = scheme_def.foreground,
-				italic = true,
-			},
-		},
 	},
 
 	-- Alt/Option key configuration for macOS
@@ -175,20 +142,9 @@ config.mouse_bindings = {
 		action = wezterm.action.CompleteSelectionOrOpenLinkAtMouseCursor("Clipboard"),
 	},
 }
-local tabline = wezterm.plugin.require("https://github.com/michaelbrusegard/tabline.wez")
 
-tabline.setup({
-	options = {
-		-- Optional: Customize the tabline appearance
-		theme = "Dracula",
-	},
-	-- tabline_bg_color = scheme_def.background,
-	-- tabline_fg_color = scheme_def.foreground,
-	-- active_tab_bg_color = scheme_def.ansi and scheme_def.ansi[1] or "#333333",
-	-- active_tab_fg_color = scheme_def.foreground,
-	-- inactive_tab_bg_color = wezterm.color.parse(scheme_def.background):darken(0.5),
-	-- inactive_tab_fg_color = scheme_def.ansi and scheme_def.ansi[8] or "#808080",
-})
+-- tmux-powerkit styled tab bar (replaces the tabline.wez plugin)
+require("powerkit").setup(config, scheme)
 
 -- Return the configuration to wezterm
 return config
