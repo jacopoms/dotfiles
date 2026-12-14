@@ -1,4 +1,4 @@
-local wezterm = require("wezterm") --[[@as WezTerm]]
+local wezterm = require("wezterm") --[[@as Wezterm]]
 
 local act = wezterm.action
 local M = {}
@@ -13,11 +13,7 @@ M.smart_split = wezterm.action_callback(function(window, pane)
 	end
 end)
 
----@class Config
----@field disable_default_key_bindings boolean
----@field keys table
-
----@param config Config
+---@param config Config wezterm-types config class
 function M.setup(config)
 	config.disable_default_key_bindings = true
 	config.keys = {
