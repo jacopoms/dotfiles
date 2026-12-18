@@ -62,12 +62,16 @@ config-file = ?~/.local/state/theme/ghostty
 
 # Font
 # font-family = FiraCode Nerd Font Mono
-font-family = CaskaydiaCove Nerd Font
+# font-family = CaskaydiaCove Nerd Font
+# font-family = Hack Nerd Font Mono
+# font-family = MesloLGS NF
 # font-family = AtkynsonMono NFM
-font-size = 13.5
-font-thicken=true
-font-thicken-strength=1
-# adjust-cell-height=1
+# font-family = JetBrainsMono Nerd Font
+font-family = RobotoMono Nerd Font
+font-size = 13.0
+# font-style = light
+# font-thicken=true
+# font-thicken-strength=1 adjust-cell-height=1
 
 # Mouse
 mouse-hide-while-typing = true
