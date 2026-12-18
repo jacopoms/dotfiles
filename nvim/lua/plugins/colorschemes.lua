@@ -6,6 +6,14 @@ return {
     opts = {
       transparent_bg = true,
       italic_comment = true,
+      -- Muted gitsigns line highlights (linehl): the defaults are full bright_green/cyan/red
+      -- backgrounds with black text. These are dark tints blended toward the Dracula bg, and
+      -- no fg is set so syntax highlighting stays visible on changed lines.
+      overrides = {
+        GitSignsAddLn = { bg = "#2A3B31" },
+        GitSignsChangeLn = { bg = "#283A42" },
+        GitSignsDeleteLn = { bg = "#3F2A30" },
+      },
     },
   },
   {
