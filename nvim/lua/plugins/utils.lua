@@ -1,6 +1,17 @@
 return {
   { "nvim-tree/nvim-web-devicons" },
   {
+    "uga-rosa/ccc.nvim",
+    opts = {
+      -- Your preferred settings
+      -- Example: enable highlighter
+      highlighter = {
+        auto_enable = true,
+        lsp = true,
+      },
+    },
+  },
+  {
     "norcalli/nvim-colorizer.lua",
     lazy = false,
     opts = {},

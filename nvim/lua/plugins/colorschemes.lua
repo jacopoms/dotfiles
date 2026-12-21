@@ -10,8 +10,8 @@ return {
       -- backgrounds with black text. These are dark tints blended toward the Dracula bg, and
       -- no fg is set so syntax highlighting stays visible on changed lines.
       overrides = {
-        GitSignsAddLn = { bg = "#2A3B31" },
-        GitSignsChangeLn = { bg = "#283A42" },
+        GitSignsAddLn = { bg = "#458D6B", fg = "#FFFFFF" },
+        GitSignsChangeLn = { bg = "#7B54A1" },
         GitSignsDeleteLn = { bg = "#3F2A30" },
       },
     },
